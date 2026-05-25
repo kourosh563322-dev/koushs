@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Year 11 Study Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Year 11 study dashboard</p>
+        <h1>Study Tracker</h1>
+      </div>
+      <div class="study-limit">
+        <label for="dailyLimit">Daily study limit</label>
+        <div class="limit-input">
+          <input id="dailyLimit" type="number" min="15" step="15" value="180">
+          <span>min</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="dashboard" aria-label="Dashboard">
+        <article class="stat">
+          <span>Total incomplete</span>
+          <strong id="statIncomplete">0</strong>
+        </article>
+        <article class="stat">
+          <span>Due this week</span>
+          <strong id="statWeek">0</strong>
+        </article>
+        <article class="stat">
+          <span>Time remaining</span>
+          <strong id="statTime">0h</strong>
+        </article>
+        <article class="stat">
+          <span>Completed</span>
+          <strong id="statCompleted">0</strong>
+        </article>
+      </section>
+
+      <section class="panel smart-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Topic-based planner</p>
+            <h2>Smart Daily Planner</h2>
+          </div>
+          <p id="smartPlanSummary" class="muted">Add topics to generate a study plan.</p>
+        </div>
+
+        <form id="topicPlannerForm" class="topic-form">
+          <input type="hidden" id="plannerId">
+          <label>
+            Plan name
+            <input id="plannerName" type="text" placeholder="Biology SAC revision" required>
+          </label>
+          <label>
+            Subject
+            <input id="plannerSubject" type="text" list="subjectOptions" placeholder="Biology" required>
+          </label>
+          <label>
+            Test or goal date
+            <input id="plannerDeadline" type="date" required>
+          </label>
+          <label>
+            Minutes today
+            <input id="plannerMinutes" type="number" min="20" step="5" value="120" required>
+          </label>
+          <label>
+            Confidence
+            <select id="plannerConfidence" required>
+              <option value="1">1 - Lost</option>
+              <option value="2">2 - Shaky</option>
+              <option value="3" selected>3 - Okay</option>
+              <option value="4">4 - Good</option>
+              <option value="5">5 - Strong</option>
+            </select>
+          </label>
+          <label>
+            Focus mode
+            <select id="plannerFocus" required>
+              <option value="mixed" selected>Mixed study</option>
+              <option value="learn">Learn first</option>
+              <option value="revise">Revise</option>
+              <option value="practice">Practice questions</option>
+            </select>
+          </label>
+          <label class="topics-field">
+            Topics
+            <textarea id="plannerTopics" rows="4" placeholder="Cell structure&#10;Enzymes&#10;Photosynthesis" required></textarea>
+          </label>
+          <div class="planner-actions">
+            <button id="generatePlan" type="submit">Generate quick plan</button>
+            <button id="generateAiPlan" class="secondary" type="button">Generate with AI</button>
+          </div>
+        </form>
+        <p id="aiPlanStatus" class="muted planner-status" role="status"></p>
+
+        <div id="smartPlan" class="smart-plan-output" aria-live="polite"></div>
+        <div id="savedTopicPlans" class="saved-plan-list"></div>
+      </section>
+
+      <section class="panel koush-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Study assistant</p>
+            <h2>Ask Koush</h2>
+          </div>
+          <button id="clearKoushChat" class="secondary" type="button">Clear chat</button>
+        </div>
+
+        <div id="koushChat" class="koush-chat" aria-live="polite"></div>
+
+        <form id="koushForm" class="koush-form">
+          <label>
+            Ask Koush
+            <textarea id="koushQuestion" rows="3" placeholder="Ask for an explanation, quiz questions, essay help, or a study strategy..." required></textarea>
+          </label>
+          <button id="askKoushButton" type="submit">Ask Koush</button>
+        </form>
+        <p id="koushStatus" class="muted planner-status" role="status"></p>
+      </section>
+
+      <section class="panel today-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Recommended for today</p>
+            <h2>Today's Plan</h2>
+          </div>
+          <p id="planSummary" class="muted">No study minutes planned yet.</p>
+        </div>
+        <div id="todayPlan" class="plan-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Add or update work</p>
+            <h2 id="formTitle">New Task</h2>
+          </div>
+          <button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input type="hidden" id="taskId">
+          <label>
+            Task name
+            <input id="taskName" type="text" placeholder="English essay draft" required>
+          </label>
+          <label>
+            Subject
+            <input id="subject" type="text" list="subjectOptions" placeholder="Mathematics" required>
+            <datalist id="subjectOptions"></datalist>
+          </label>
+          <label>
+            Deadline
+            <input id="deadline" type="date" required>
+          </label>
+          <label>
+            Difficulty
+            <select id="difficulty" required>
+              <option value="1">1 - Light</option>
+              <option value="2">2</option>
+              <option value="3" selected>3 - Moderate</option>
+              <option value="4">4</option>
+              <option value="5">5 - Very hard</option>
+            </select>
+          </label>
+          <label>
+            Estimated time
+            <input id="estimatedTime" type="number" min="5" step="5" value="60" required>
+          </label>
+          <label>
+            Priority
+            <select id="priority" required>
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+          <label class="notes-field">
+            Notes
+            <textarea id="notes" rows="3" placeholder="What exactly should future-you do first?"></textarea>
+          </label>
+          <button id="submitTask" type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading task-tools">
+          <div>
+            <p class="eyebrow">All saved work</p>
+            <h2>Tasks</h2>
+          </div>
+          <div class="controls">
+            <label>
+              Filter subject
+              <select id="subjectFilter">
+                <option value="all">All subjects</option>
+              </select>
+            </label>
+            <label>
+              Sort by
+              <select id="sortBy">
+                <option value="deadline">Deadline</option>
+                <option value="difficulty">Difficulty</option>
+                <option value="priority">Priority</option>
+                <option value="estimatedTime">Estimated time</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="panel backup-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Backup</p>
+            <h2>Import and Export</h2>
+          </div>
+        </div>
+        <div class="backup-actions">
+          <button id="exportJson" type="button">Export JSON</button>
+          <label class="file-button">
+            Import JSON
+            <input id="importJson" type="file" accept="application/json,.json">
+          </label>
+        </div>
+        <p id="backupStatus" class="muted" role="status"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
